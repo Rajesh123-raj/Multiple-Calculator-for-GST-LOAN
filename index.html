@@ -1,0 +1,3025 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Calculator App</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8799670785338095"
+     crossorigin="anonymous"></script>
+
+<style>
+
+body{
+margin:1px;
+font-family:Arial;
+background:#fff;
+color:white;
+
+}
+
+/* MENU */
+
+.menu{
+background: #000;
+padding:1px;
+display:fixed;
+border-redius:8px;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.menu button{
+padding:8px 12px;
+border:none;
+background:#1f2a2f;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* SCREENS */
+
+.screen{
+display:none;
+padding:2px;
+}
+
+.active{
+display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+
+<button onclick="showScreen('home')">Calc</button>
+
+<button onclick="showScreen('loan')">Loan</button>
+
+<button onclick="showScreen('gst')">GST</button>
+
+<button onclick="showScreen('age')">Age</button>
+
+<button onclick="showScreen('unit')">Unit</button>
+
+</div>
+
+<!-- HOME CALCULATOR -->
+
+<div id="home" class="screen active">
+
+<!-- YAHAN AAPKA BUSINESS CALCULATOR CODE AAYEGA -->
+
+    <meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen calculator · Counter + Step Check</title>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8799670785338095"
+     crossorigin="anonymous"></script>
+<!-- बाकी CSS / Code -->
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            user-select: none;
+        }
+        body {
+            background: linear-gradient(145deg, #ccc 0%, #444 100%);
+            padding:0;
+            font-family:Arial;
+            background:#0f1720;
+            margin:0;
+            
+            padding: 4px;
+        }
+       
+        .calculator {
+            display:flex;
+            background: #2E2E38;
+            border-radius: 0px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.6), inset 0 1px 4px rgba(255,255,255,0.1);
+            padding: 24px 28pxpx;
+            width: 100%;
+            max-width: 450px;
+            margin:auto;
+            border: 1px solid #4e5f6e;
+        }
+        .title{
+            font-size:1.6rem;
+            font-weight:bold;
+            text-align:center;
+            color:white;
+            margin-bottom:8px;
+            
+        }
+            
+        
+        .display {
+            background: #82A27D;
+            border-radius: 8px;
+            padding: 8px 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            
+            gap: 10px;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.3), 0 1px 2px rgba(255,255,255,0.2);
+            border: 5px solid #B0B0B0;           
+            min-height: 100px;
+            
+        }
+        .counter {
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            font-weight: 600;
+            font-weight: bold;
+            color: #1f2a2f;
+            background: #82A27D;
+            padding: 0 8px;
+            border-radius: 12px;
+            line-height: 1.4;
+            min-width: 50px;
+            height:40px;
+            text-align: center;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .value {
+            font-family: 'Courier New', monospace;
+            font-size: 2.8rem;
+            font-weight: 500;
+            font-weight: bold;
+            color: #1f2a2f;
+            flex: 1;
+            text-align: right;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1px;
+        }
+        .btn {
+            background: #3e4f5e;
+            border: none;
+            border-radius: 20px;
+            padding: 16px 0px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #ecf0f3;
+            box-shadow: 0 6px 0 #1d2a33, 0 8px 12px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: all 0.07s ease;
+            border: 1px solid #5c7080;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .btn:active {
+            transform: translateY(20px);
+            box-shadow: 0 2px 0 #1d2a33, 0 5px 10px rgba(0,0,0,0.4);
+        }
+        .btn[data-action="gt"],
+        .btn[data-action="check"],
+        .btn[data-action="correct"],
+        .btn[data-action="onac"],
+        .btn[data-action="mu"],
+        .btn[data-action="sqrt"],
+        .btn[data-action="percent"],
+        .btn[data-action="plusminus"],
+        .btn[data-action^="m"],
+        .btn[data-action="mr"] {
+            background: #2c3d4c;
+            color: #b3e4f5;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        .btn[data-action="onac"] {
+            background: #b13e3e;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 6px 0 #000;
+        }
+        .btn[data-action="equals"] {
+            background: #0B2427;
+            color: white;
+            font-weight: 800;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 0 #000028;
+        }
+        .btn[data-digit="0"],
+        .btn[data-digit="00"],
+        .btn[data-digit="000"] {
+            background: #4f6375;
+            font-weight: 700;
+        }
+        .btn:nth-child(1) { background: #2c3d4c; }
+        .btn:nth-child(2) { background: #50505D; }
+        .btn:nth-child(3) { background: #50505D; }
+        .btn:nth-child(4) { background: #4DC4A4; }
+        .btn[data-action="mminus"],
+        .btn[data-action="mplus"],
+        .btn[data-action="mr"] {
+            font-size: 1.2rem;
+            
+        }
+    </style>
+</head>
+<body>
+<div class="calculator">
+    <div class="title">Business Calculator</div>
+    
+
+    
+    <div class="display">
+        <span class="counter" id="counter">00</span>
+        <span class="value" id="display">0</span>
+    </div>
+    <div class="buttons">
+        <button class="btn" data-action="gt">GT</button>
+        <button class="btn" data-action="check">Check</button>
+        <button class="btn" data-action="correct">Cor/Del</button>
+        <button class="btn" data-action="onac">ON/AC</button>
+        <div></div>
+
+        <button class="btn" data-action="mu">MU</button>
+        <button class="btn" data-digit="7">7</button>
+        <button class="btn" data-digit="8">8</button>
+        <button class="btn" data-digit="9">9</button>
+        <button class="btn" data-action="percent">%</button>
+
+        <button class="btn" data-action="plusminus">+/-</button>
+        <button class="btn" data-digit="4">4</button>
+        <button class="btn" data-digit="5">5</button>
+        <button class="btn" data-digit="6">6</button>
+        <button class="btn" data-action="divide">÷</button>
+
+        <button class="btn" data-action="sqrt">√</button>
+        <button class="btn" data-digit="1">1</button>
+        <button class="btn" data-digit="2">2</button>
+        <button class="btn" data-digit="3">3</button>
+        <button class="btn" data-action="multiply">×</button>
+
+        <button class="btn" data-action="mminus">M-</button>
+        <button class="btn" data-digit="0">0</button>
+        <button class="btn" data-digit="00">00</button>
+        <button class="btn" data-action="add">+</button>
+        <button class="btn" data-action="subtract">-</button>
+
+        <button class="btn" data-action="mplus">M+</button>
+        <button class="btn" data-action="mr">MR</button>
+        <button class="btn" data-digit=".">.</button>
+        <button class="btn" data-digit="000">000</button>
+        <button class="btn" data-action="equals">=</button>
+    </div>
+    
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-8799670785338095"
+     data-ad-slot="1234567890"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+</div>
+
+<script>
+    (function() {
+        // ----- state -----
+        let displayElem = document.getElementById('display');
+        let counterElem = document.getElementById('counter');
+        let currentInput = '0';
+        let firstOperand = null;
+        let operator = null;
+        let clearOnNextDigit = false;
+        let lastResult = 0;
+        let memory = 0;
+        let grandTotal = 0;
+
+        // history and check mode
+        let history = [];
+        let userEntered = false;
+        let checkMode = false;
+        let checkIndex = 0;
+
+        // काउंटर अपडेट करने का फंक्शन
+        function updateCounter() {
+            // हमेशा दो अंकों में दिखाएँ (जैसे 01, 02, ... 99, 100, 101...)
+            let count = history.length;
+            counterElem.innerText = count.toString().padStart(2, '0');
+        }
+
+        function updateDisplay() {
+            displayElem.innerText = currentInput;
+        }
+
+        function updateStoredOperand() {
+            if (currentInput === 'Error') return;
+            if (operator !== null && clearOnNextDigit) {
+                firstOperand = parseFloat(currentInput);
+            }
+            else if (operator === null && firstOperand !== null) {
+                firstOperand = parseFloat(currentInput);
+            }
+        }
+
+        function setCurrentValue(val) {
+            if (val === 'Error') {
+                currentInput = 'Error';
+            } else {
+                currentInput = val.toString();
+            }
+            updateStoredOperand();
+            updateDisplay();
+        }
+
+        function calculate(a, op, b) {
+            if (op === '+') return a + b;
+            if (op === '-') return a - b;
+            if (op === '×') return a * b;
+            if (op === '÷') {
+                if (b === 0) return 'Error';
+                return a / b;
+            }
+            if (op === 'MU') return a * (1 + b / 100);
+            return b;
+        }
+
+        function exitCheckMode() {
+            if (checkMode) {
+                checkMode = false;
+            }
+        }
+
+        // ----- digit handlers -----
+        function handleDigit(digit) {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+            if (clearOnNextDigit) {
+                if (digit === '.') {
+                    currentInput = '0.';
+                } else {
+                    currentInput = digit;
+                }
+                clearOnNextDigit = false;
+            } else {
+                if (digit === '.') {
+                    if (!currentInput.includes('.')) {
+                        currentInput += '.';
+                    }
+                } else {
+                    if (currentInput === '0' && digit !== '.') {
+                        currentInput = digit;
+                    } else {
+                        currentInput += digit;
+                    }
+                }
+            }
+            userEntered = true;
+            updateStoredOperand();
+            updateDisplay();
+        }
+
+        function handleOperator(op) {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+
+            if (userEntered && currentInput !== 'Error') {
+                history.push(currentInput);
+                updateCounter();    // काउंटर बढ़ाएँ
+                userEntered = false;
+            }
+
+            if (operator !== null && !clearOnNextDigit) {
+                let b = parseFloat(currentInput);
+                let res = calculate(firstOperand, operator, b);
+                if (res === 'Error') {
+                    setCurrentValue('Error');
+                    return;
+                }
+                currentInput = res.toString();
+                firstOperand = res;
+                operator = null;
+                userEntered = false;
+            }
+
+            if (operator !== null && clearOnNextDigit) {
+                operator = op;
+            } else {
+                firstOperand = parseFloat(currentInput);
+                operator = op;
+                clearOnNextDigit = true;
+            }
+            updateDisplay();
+        }
+
+        function handleEquals() {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+
+            if (userEntered && currentInput !== 'Error') {
+                history.push(currentInput);
+                updateCounter();
+                userEntered = false;
+            }
+
+            if (operator !== null) {
+                let a = firstOperand;
+                let b;
+                if (clearOnNextDigit) {
+                    b = a;
+                } else {
+                    b = parseFloat(currentInput);
+                }
+                let res = calculate(a, operator, b);
+                if (res === 'Error') {
+                    setCurrentValue('Error');
+                    return;
+                }
+                currentInput = res.toString();
+                lastResult = res;
+                grandTotal += res;
+                history.push(currentInput);
+                updateCounter();
+                firstOperand = res;
+                operator = null;
+                clearOnNextDigit = true;
+                userEntered = false;
+                updateDisplay();
+            }
+        }
+
+        function handleSqrt() {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+            if (userEntered) {
+                history.push(currentInput);
+                updateCounter();
+                userEntered = false;
+            }
+            let val = parseFloat(currentInput);
+            if (val < 0) {
+                setCurrentValue('Error');
+                return;
+            }
+            let res = Math.sqrt(val);
+            setCurrentValue(res.toString());
+            history.push(currentInput);
+            updateCounter();
+            lastResult = res;
+            clearOnNextDigit = true;
+        }
+
+        function handlePlusMinus() {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+            let val = parseFloat(currentInput);
+            val = -val;
+            setCurrentValue(val.toString());
+        }
+
+        function handlePercent() {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+
+            if (userEntered) {
+                history.push(currentInput);
+                updateCounter();
+                userEntered = false;
+            }
+
+            if (operator !== null && firstOperand !== null) {
+                let percentVal = parseFloat(currentInput);
+                let base = firstOperand;
+                let result;
+                switch (operator) {
+                    case '+': result = base + (base * percentVal / 100); break;
+                    case '-': result = base - (base * percentVal / 100); break;
+                    case '×': result = base * (percentVal / 100); break;
+                    case '÷': result = base / (percentVal / 100); break;
+                    case 'MU': result = base * (1 + percentVal / 100); break;
+                    default: result = base * percentVal / 100;
+                }
+                setCurrentValue(result.toString());
+                history.push(currentInput);
+                updateCounter();
+                lastResult = result;
+                operator = null;
+                firstOperand = result;
+                clearOnNextDigit = true;
+                userEntered = false;
+            } else {
+                let val = parseFloat(currentInput);
+                let res = val / 100;
+                setCurrentValue(res.toString());
+                history.push(currentInput);
+                updateCounter();
+                lastResult = res;
+                clearOnNextDigit = true;
+                userEntered = false;
+            }
+        }
+
+        function handleGT() {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+            setCurrentValue(grandTotal.toString());
+            clearOnNextDigit = true;
+            userEntered = false;
+        }
+
+        // ----- Check (step by step) -----
+        function handleCheck() {
+            if (currentInput === 'Error') return;
+
+            if (history.length === 0) {
+                setCurrentValue('0');
+                clearOnNextDigit = true;
+                checkMode = false;
+                return;
+            }
+
+            if (!checkMode) {
+                checkMode = true;
+                checkIndex = 0;
+            } else {
+                checkIndex = (checkIndex + 1) % history.length;
+            }
+
+            setCurrentValue(history[checkIndex]);
+            clearOnNextDigit = true;
+            userEntered = false;
+            // काउंटर नहीं बदलता, सिर्फ डिस्प्ले वैल्यू बदली
+        }
+
+        function handleCorrect() {
+            exitCheckMode();
+            if (currentInput === 'Error') {
+                currentInput = '0';
+                clearOnNextDigit = false;
+                updateDisplay();
+                return;
+            }
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateStoredOperand();
+            updateDisplay();
+        }
+
+        function handleOnAc() {
+            currentInput = '0';
+            firstOperand = null;
+            operator = null;
+            clearOnNextDigit = false;
+            lastResult = 0;
+            memory = 0;
+            grandTotal = 0;
+            history = [];
+            userEntered = false;
+            checkMode = false;
+            checkIndex = 0;
+            updateCounter();   // काउंटर 00 हो जाएगा
+            updateDisplay();
+        }
+
+        function handleMPlus() {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+            memory += parseFloat(currentInput);
+        }
+        function handleMMinus() {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+            memory -= parseFloat(currentInput);
+        }
+        function handleMR() {
+            exitCheckMode();
+            if (currentInput === 'Error') return;
+            setCurrentValue(memory.toString());
+            clearOnNextDigit = true;
+            userEntered = false;
+        }
+
+        // ----- event binding -----
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const digit = btn.dataset.digit;
+                const action = btn.dataset.action;
+
+                if (digit !== undefined) {
+                    handleDigit(digit);
+                } else if (action) {
+                    switch (action) {
+                        case 'add': handleOperator('+'); break;
+                        case 'subtract': handleOperator('-'); break;
+                        case 'multiply': handleOperator('×'); break;
+                        case 'divide': handleOperator('÷'); break;
+                        case 'mu': handleOperator('MU'); break;
+                        case 'equals': handleEquals(); break;
+                        case 'sqrt': handleSqrt(); break;
+                        case 'percent': handlePercent(); break;
+                        case 'plusminus': handlePlusMinus(); break;
+                        case 'gt': handleGT(); break;
+                        case 'check': handleCheck(); break;
+                        case 'correct': handleCorrect(); break;
+                        case 'onac': handleOnAc(); break;
+                        case 'mplus': handleMPlus(); break;
+                        case 'mminus': handleMMinus(); break;
+                        case 'mr': handleMR(); break;
+                        default: console.warn('unknown action', action);
+                    }
+                }
+            });
+        });
+
+        // initial update
+        updateCounter();
+        updateDisplay();
+    })();
+</script>
+</body>
+</html>
+
+</div>
+
+<!-- LOAN -->
+
+<div id="loan" class="screen">
+
+<!-- YAHAN LOAN CALCULATOR CODE -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Calculator · EMI · Amount · Rate · Period</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(145deg, #000 25%, #0F1584 100%);
+            min-height: 100vh;
+            
+            margin:0;
+padding:10;
+font-family:Arial;
+            
+        }
+        .calculator {
+            background: #f8faff;
+            border-radius: 2.5rem;
+            box-shadow: 20px 20px 40px rgba(0,0,0,0.1), -10px -10px 30px rgba(255,255,255,0.7);
+            width: 100%;
+            max-width: 500px;
+            padding: 1rem 0rem;
+            margin:auto;
+           
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #fff;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        h1 span {
+            background: #2d4c7c;
+            color: white;
+            font-size: 0.9rem;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .menu {
+            display:flex;
+            flex-wrap: wrap;
+            background: #e9edf4;
+            border-radius: 12px;
+            padding: 0.4rem;
+            margin: 1.5rem 0 1.8rem 0;
+            gap: 0.3rem;
+            justify-content: center;
+        }
+        .menu-btn {
+            
+            background: transparent;
+            border: none;
+            padding: 0.8rem 0.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #3a4e6b;
+            cursor: pointer;
+            transition: 0.15s;
+            white-space: nowrap;
+        }
+        .menu-btn.active {
+            background: #ffffff;
+            box-shadow: 0 6px 12px rgba(45, 76, 124, 0.15);
+            color: #1e3c5a;
+            font-weight: 700;
+        }
+        .input-panel {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 1.5rem 1.2rem;
+            box-shadow: inset 2px 2px 6px rgba(0,0,0,0.03), inset -3px -3px 8px #ffffff;
+            margin-bottom: 2rem;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2c3f5c;
+            margin-bottom: 0.3rem;
+            margin-left: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            border: 1px solid #ccd7e8;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+        .input-wrapper input {
+            flex: 1;
+            border: none;
+            padding: 0.9rem 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: transparent;
+            outline: none;
+            color: #0b1e32;
+        }
+        .input-wrapper input::placeholder {
+            color: #a0b3cc;
+            font-weight: 300;
+            font-size: 1rem;
+        }
+        .input-wrapper span {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d4c7c;
+            min-width: 2rem;
+            text-align: center;
+        }
+        .double-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .double-row .input-group {
+            flex: 1 1 120px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .btn {
+            flex: 1;
+            border: none;
+            padding: 1rem 0.8rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: #eef2f8;
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.06), -6px -6px 12px #ffffff;
+            color: #1e3b5c;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .btn.calculate {
+            background: #1e3b5c;
+            color: white;
+            box-shadow: 8px 8px 16px rgba(0,20,40,0.2);
+        }
+        .btn.calculate:hover {
+            background: #264b72;
+        }
+        .btn.reset:hover {
+            background: #d9e2ef;
+        }
+        .result-area {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3b5c;
+            background: #e2eaf9;
+            padding: 1rem;
+            border-radius: 40px;
+            word-break: break-word;
+            box-shadow: inset 2px 2px 5px #b0c4db, inset -3px -3px 7px #ffffff;
+        }
+        .result-area small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #3f5a7a;
+        }
+        .note {
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 0.8rem;
+            color: #5b6f8b;
+        }
+        hr {
+            border: 1px solid #cdd9eb;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="calculator">
+    <h1>💰 Loan Calculator <span>v2</span></h1>
+    <!-- Menu / Mode Selector -->
+    <div class="menu" id="menu">
+        <button class="menu-btn active" data-mode="emi">EMI</button>
+        <button class="menu-btn" data-mode="loan">Loan Amount</button>
+        <button class="menu-btn" data-mode="rate">Interest Rate</button>
+        <button class="menu-btn" data-mode="period">Period</button>
+    </div>
+
+    <!-- Dynamic input panel -->
+    <div class="input-panel" id="inputPanel"></div>
+
+    <!-- Calculate & Reset buttons -->
+    <div class="action-buttons">
+        <button class="btn calculate" id="calculateBtn">Calculate</button>
+        <button class="btn reset" id="resetBtn">Reset</button>
+    </div>
+
+    <!-- Result display -->
+    <div class="result-area" id="resultDisplay">
+        <span id="resultText">--</span>
+    </div>
+    <div class="note">
+        ⚡ interest rate = % per year · period = years + months
+    </div>
+    
+    
+    
+</div>
+
+<script>
+    (function() {
+        // ---------- DOM elements ----------
+        const menu = document.getElementById('menu');
+        const menuBtns = document.querySelectorAll('.menu-btn');
+        const inputPanel = document.getElementById('inputPanel');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultSpan = document.getElementById('resultText');
+
+        // ---------- current mode ----------
+        let currentMode = 'emi';   // emi, loan, rate, period
+
+        // ---------- templates for each mode ----------
+        function getInputsHTML(mode) {
+            switch(mode) {
+                case 'emi':
+                    return `
+                        <div class="input-group">
+                            <label>💰 Loan Amount</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="loanAmount" placeholder="0.00" step="any" min="0">
+                                <span>₹</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>📈 Interest</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="interestRate" placeholder="e.g. 8.5" step="any" min="0">
+                                <span>%</span>
+                            </div>
+                        </div>
+                        <div class="double-row">
+                            <div class="input-group">
+                                <label>📅 Year</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="years" placeholder="0" step="1" min="0">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>📅 Month</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="months" placeholder="0" step="1" min="0" max="11">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'loan':
+                    return `
+                        <div class="input-group">
+                            <label>💸 EMI</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="emiAmount" placeholder="0.00" step="any" min="0">
+                                <span>₹</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>📈 Interest</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="interestRate" placeholder="e.g. 8.5" step="any" min="0">
+                                <span>%</span>
+                            </div>
+                        </div>
+                        <div class="double-row">
+                            <div class="input-group">
+                                <label>📅 Year</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="years" placeholder="0" step="1" min="0">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>📅 Month</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="months" placeholder="0" step="1" min="0" max="11">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'rate':
+                    return `
+                        <div class="input-group">
+                            <label>💰 Loan Amount</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="loanAmount" placeholder="0.00" step="any" min="0">
+                                <span>₹</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>💸 EMI</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="emiAmount" placeholder="0.00" step="any" min="0">
+                                <span>₹</span>
+                            </div>
+                        </div>
+                        <div class="double-row">
+                            <div class="input-group">
+                                <label>📅 Year</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="years" placeholder="0" step="1" min="0">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>📅 Month</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="months" placeholder="0" step="1" min="0" max="11">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                case 'period':
+                    return `
+                        <div class="input-group">
+                            <label>💰 Loan Amount</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="loanAmount" placeholder="0.00" step="any" min="0">
+                                <span>₹</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>💸 EMI</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="emiAmount" placeholder="0.00" step="any" min="0">
+                                <span>₹</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>📈 Interest</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="interestRate" placeholder="e.g. 8.5" step="any" min="0">
+                                <span>%</span>
+                            </div>
+                        </div>
+                    `;
+                default: return '';
+            }
+        }
+
+        // ---------- render input panel based on mode ----------
+        function renderInputs(mode) {
+            inputPanel.innerHTML = getInputsHTML(mode);
+        }
+
+        // ---------- menu click handler ----------
+        menuBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                menuBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const mode = btn.dataset.mode;
+                currentMode = mode;
+                renderInputs(mode);
+                // clear previous result
+                resultSpan.innerText = '--';
+            });
+        });
+
+        // ---------- helper: get numeric value from input ----------
+        function getValue(id) {
+            const el = document.getElementById(id);
+            if (!el) return NaN;
+            const val = parseFloat(el.value);
+            return isNaN(val) ? 0 : val;
+        }
+
+        // ---------- reset all visible inputs ----------
+        function resetInputs() {
+            const inputs = inputPanel.querySelectorAll('input');
+            inputs.forEach(inp => inp.value = '');
+            resultSpan.innerText = '--';
+        }
+
+        resetBtn.addEventListener('click', resetInputs);
+
+        // ---------- calculation engine ----------
+        calculateBtn.addEventListener('click', () => {
+            try {
+                let result = '?';
+                switch (currentMode) {
+                    case 'emi':
+                        result = calculateEMI();
+                        break;
+                    case 'loan':
+                        result = calculateLoanAmount();
+                        break;
+                    case 'rate':
+                        result = calculateInterestRate();
+                        break;
+                    case 'period':
+                        result = calculatePeriod();
+                        break;
+                    default: result = 'select mode';
+                }
+                resultSpan.innerText = result;
+            } catch (e) {
+                resultSpan.innerText = '⚠️ error';
+                console.warn(e);
+            }
+        });
+
+        // --- core formulas ---
+        function getMonthlyRate(annualRate) {
+            return annualRate / 100 / 12;
+        }
+
+        function getTotalMonths(years, months) {
+            return (years * 12) + months;
+        }
+
+        // EMI formula
+        function computeEMI(P, rAnnual, nMonths) {
+            if (P <= 0 || nMonths <= 0) return 0;
+            if (rAnnual === 0) {
+                return P / nMonths; // zero interest
+            }
+            const r = getMonthlyRate(rAnnual);
+            const factor = Math.pow(1 + r, nMonths);
+            return P * r * factor / (factor - 1);
+        }
+
+        // Loan amount from EMI
+        function computeLoanAmount(EMI, rAnnual, nMonths) {
+            if (EMI <= 0 || nMonths <= 0) return 0;
+            if (rAnnual === 0) {
+                return EMI * nMonths; // zero interest
+            }
+            const r = getMonthlyRate(rAnnual);
+            const factor = Math.pow(1 + r, nMonths);
+            return EMI * (factor - 1) / (r * factor);
+        }
+
+        // Period (months) from P, EMI, rAnnual  (using log)
+        function computeMonths(P, EMI, rAnnual) {
+            if (P <= 0 || EMI <= 0) return 0;
+            if (rAnnual === 0) {
+                return P / EMI; // months in case of zero interest (may be fractional)
+            }
+            const r = getMonthlyRate(rAnnual);
+            // EMI must be greater than P * r to avoid negative log
+            if (EMI <= P * r) {
+                return Infinity; // not feasible
+            }
+            const ratio = EMI / (EMI - P * r);
+            return Math.log(ratio) / Math.log(1 + r);
+        }
+
+        // Interest rate (bisection) from P, EMI, nMonths
+        function computeRateBisection(P, EMI, nMonths, tolerance = 1e-6, maxIter = 100) {
+            if (P <= 0 || EMI <= 0 || nMonths <= 0) return 0;
+            // quick zero interest check
+            if (Math.abs(EMI * nMonths - P) < 0.01) return 0; // approx zero interest
+
+            let low = 0.0;
+            let high = 100.0; // upper bound 100% annual
+            let mid = 0;
+            for (let i = 0; i < maxIter; i++) {
+                mid = (low + high) / 2;
+                const rMonthly = getMonthlyRate(mid);
+                const factor = Math.pow(1 + rMonthly, nMonths);
+                const emiCalc = P * rMonthly * factor / (factor - 1);
+                if (Math.abs(emiCalc - EMI) < tolerance) {
+                    return mid;
+                }
+                if (emiCalc > EMI) {
+                    high = mid;
+                } else {
+                    low = mid;
+                }
+                if (high - low < 1e-8) break;
+            }
+            return (low + high) / 2;
+        }
+
+        // ---------- mode calculators ----------
+        function calculateEMI() {
+            const P = getValue('loanAmount');
+            const r = getValue('interestRate');
+            const years = getValue('years');
+            const months = getValue('months');
+            const n = getTotalMonths(years, months);
+            if (P < 0 || r < 0 || n <= 0) return 'enter valid inputs';
+            const emi = computeEMI(P, r, n);
+            if (isFinite(emi) && emi > 0) {
+                return `₹ ${emi.toFixed(2)} / month`;
+            } else {
+                return 'invalid combination';
+            }
+        }
+
+        function calculateLoanAmount() {
+            const EMI = getValue('emiAmount');
+            const r = getValue('interestRate');
+            const years = getValue('years');
+            const months = getValue('months');
+            const n = getTotalMonths(years, months);
+            if (EMI <= 0 || r < 0 || n <= 0) return 'enter valid inputs';
+            const loan = computeLoanAmount(EMI, r, n);
+            if (isFinite(loan) && loan > 0) {
+                return `₹ ${loan.toFixed(2)}`;
+            } else {
+                return 'not possible';
+            }
+        }
+
+        function calculateInterestRate() {
+            const P = getValue('loanAmount');
+            const EMI = getValue('emiAmount');
+            const years = getValue('years');
+            const months = getValue('months');
+            const n = getTotalMonths(years, months);
+            if (P <= 0 || EMI <= 0 || n <= 0) return 'enter positive values';
+            // Edge: if EMI too low relative to principal, rate may be negative -- catch
+            if (EMI * n < P - 0.01) {
+                return 'EMI too low for tenure';
+            }
+            const rate = computeRateBisection(P, EMI, n);
+            if (rate >= 0 && rate < 100) {
+                return `${rate.toFixed(3)} % p.a.`;
+            } else {
+                return 'rate out of range';
+            }
+        }
+
+        function calculatePeriod() {
+            const P = getValue('loanAmount');
+            const EMI = getValue('emiAmount');
+            const r = getValue('interestRate');
+            if (P <= 0 || EMI <= 0 || r < 0) return 'enter positive values';
+            // special zero interest
+            if (r === 0) {
+                let months = P / EMI;
+                if (!isFinite(months) || months < 0) return 'invalid';
+                let yrs = Math.floor(months / 12);
+                let mon = Math.round(months % 12);
+                // handle rounding
+                if (mon === 12) { yrs++; mon = 0; }
+                return `${yrs} yr ${mon} mo (≈ ${months.toFixed(1)} months)`;
+            }
+            const rMonthly = getMonthlyRate(r);
+            // EMI must be > P * rMonthly to be feasible
+            if (EMI <= P * rMonthly) {
+                return 'EMI too low (must be > interest)';
+            }
+            const months = computeMonths(P, EMI, r);
+            if (!isFinite(months) || months <= 0) return 'not feasible';
+            const yrs = Math.floor(months / 12);
+            const mon = Math.round(months % 12);
+            // adjust if round up to 12
+            let finalYrs = yrs;
+            let finalMon = mon;
+            if (mon === 12) { finalYrs++; finalMon = 0; }
+            return `${finalYrs} yr ${finalMon} mo (≈ ${months.toFixed(1)} months)`;
+        }
+
+        // ---------- initial render ----------
+        renderInputs(currentMode);
+    })();
+</script>
+</body>
+</html>
+
+</div>
+
+<!-- GST -->
+
+<div id="gst" class="screen">
+
+<!-- YAHAN GST CALCULATOR CODE -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>GST + Tax Calculator · like Citizen</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f2f4f8;
+      font-family: Arial;
+      
+      min-height: 100vh;
+      margin: 0px;
+    }
+
+    .calculator-card {
+      max-width: 420px;
+      width: 100%;
+      background: #03182D;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.06);
+      padding: 28px 15px;
+      transition: all 0.2s ease;
+      margin:auto;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 28px;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title span {
+      background: #eef2ff;
+      color: #0B9689;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 40px;
+    }
+
+    .input-group {
+      margin-bottom: 26px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      color: #008798;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    
+    .input-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 0 16px;
+}
+
+.input-field input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  font-weight: 500;
+  padding: 16px 0;
+  outline: none;
+  color: #0f172a;
+}
+
+.input-field .suffix {
+  font-size: 20px;
+  font-weight: 500;
+  color: #64748b;
+  margin-left: 8px;
+}
+
+    .input-field .suffix {
+      font-size: 20px;
+      font-weight: 500;
+      color: #64748b;
+      margin-left: 4px;
+    }
+
+    .rate-hint {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      margin: 28px 0 32px;
+    }
+
+    .btn {
+  flex: 1;
+  height: 64px;
+  border: none;
+  border-radius: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* Green Button */
+.btn-add {
+  background: linear-gradient(135deg,#19232D,#26212D);
+  color: white;
+  
+}
+
+/* Red Button */
+.btn-subtract {
+  background: linear-gradient(135deg,#19232D,#26212D);
+  color: white;
+  
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+    .result-panel {
+      background: #f1f5f9;
+      border-radius: 24px;
+      padding: 20px 18px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 18px;
+    }
+    .result-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .result-label {
+      color: #334155;
+      font-weight: 450;
+    }
+
+    .result-value {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .gst-breakdown {
+      background: #ffffffd0;
+      margin: 8px 0 12px 0;
+      padding: 12px 14px;
+      border-radius: 18px;
+      font-size: 16px;
+    }
+
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      color: #1e293b;
+    }
+    .breakdown-item .cgst, .breakdown-item .sgst {
+      font-weight: 500;
+    }
+    .breakdown-item .amount {
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .total-amount {
+      margin-top: 12px;
+      background: #e6e9ff;
+      border-radius: 18px;
+      padding: 16px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e1b4b;
+    }
+
+    .total-amount .label {
+      font-weight: 500;
+      color: #2d3a5e;
+    }
+
+    /* Bottom action buttons */
+    .action-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 40px;
+      padding: 12px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #1f2937;
+      flex: 1 0 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.2s, border 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .action-btn:hover {
+      background: #f3f4f6;
+      border-color: #9ca3af;
+    }
+    .action-btn:active {
+      background: #e5e7eb;
+    }
+    .emoji-icon {
+      font-size: 18px;
+    }
+
+    .fine-print {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator-card">
+    <div class="title">
+      GST + Tax Calculator
+      <span>v2</span>
+    </div>
+
+    <!-- Initial Amount (no default value) -->
+    <div class="input-group">
+      <div class="label-row">
+        <label for="initialAmount">Initial Amount</label>
+      </div>
+      <div class="input-field">
+        <input type="number" id="initialAmount" step="any" placeholder="0.00">
+        <span class="suffix">₹</span>
+      </div>
+    </div>
+
+    <!-- Rate of GST (no default value) -->
+    <div class="input-group">
+      <div class="label-row">
+        <label for="gstRate">Rate of GST</label>
+      </div>
+      <div class="input-field">
+        <input type="number" id="gstRate" step="0.1" min="0" max="100" placeholder="0%">
+        <span class="suffix">%</span>
+      </div>
+      <div class="rate-hint">CGST / SGST will be split equally</div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-row">
+      <button class="btn btn-add" id="addGstBtn">
+        <span>Add GST</span> <span style="font-size:24px;">(+)</span>
+      </button>
+      <button class="btn btn-subtract" id="subtractGstBtn">
+        <span>Subtract GST</span> <span style="font-size:24px;">(−)</span>
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div class="result-panel">
+      <div class="result-row">
+        <span class="result-label">Net Amount</span>
+        <span class="result-value" id="netAmount">0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">GST Amount</span>
+        <span class="result-value" id="gstAmount">0.00</span>
+      </div>
+
+      <!-- CGST / SGST split -->
+      <div class="gst-breakdown" id="gstBreakdown">
+        <div class="breakdown-item">
+          <span class="cgst">CGST <span id="cgstPercent">0.00</span> %</span>
+          <span class="amount" id="cgstValue">0.00</span>
+        </div>
+        <div class="breakdown-item">
+          <span class="sgst">SGST <span id="sgstPercent">0.00</span> %</span>
+          <span class="amount" id="sgstValue">0.00</span>
+        </div>
+      </div>
+
+      <!-- Total Amount with GST -->
+      <div class="total-amount">
+        <span class="label">Total Amount (GST involved)</span>
+        <span id="totalAmount">0.00</span>
+      </div>
+    </div>
+
+    <!-- Bottom action buttons: reset, copy, save, share -->
+    <div class="action-row">
+      <button class="action-btn" id="resetBtn"><span class="emoji-icon">🔄</span> Reset</button>
+      <button class="action-btn" id="copyBtn"><span class="emoji-icon">📋</span> Copy</button>
+      <button class="action-btn" id="saveBtn"><span class="emoji-icon">💾</span> Save</button>
+      <button class="action-btn" id="shareBtn"><span class="emoji-icon">📤</span> Share</button>
+    </div>
+
+    <div class="fine-print">as shown in Profesional Calculator · instantaneous</div>
+  </div>
+
+  <script>
+    (function() {
+      const amountInput = document.getElementById('initialAmount');
+      const rateInput = document.getElementById('gstRate');
+      const netSpan = document.getElementById('netAmount');
+      const gstSpan = document.getElementById('gstAmount');
+      const cgstPercentSpan = document.getElementById('cgstPercent');
+      const sgstPercentSpan = document.getElementById('sgstPercent');
+      const cgstValueSpan = document.getElementById('cgstValue');
+      const sgstValueSpan = document.getElementById('sgstValue');
+      const totalSpan = document.getElementById('totalAmount');
+
+      // Helper: format to two decimals
+      const formatMoney = (value) => value.toFixed(2);
+
+      // Store last mode: 'add' or 'subtract'
+      let lastMode = 'add';
+
+      // Core update function
+      const updateDisplay = (mode) => {
+        let rawAmount = parseFloat(amountInput.value);
+        let rawRate = parseFloat(rateInput.value);
+
+        // agar kuch nahi daala ya galat daala to 0 treat karo
+        if (isNaN(rawAmount) || rawAmount < 0) rawAmount = 0;
+        if (isNaN(rawRate) || rawRate < 0) rawRate = 0;
+        if (rawRate > 100) rawRate = 100;
+
+        const rate = rawRate;
+        const halfRate = rate / 2;
+
+        let net, gst, total;
+
+        if (mode === 'add') {
+          net = rawAmount;
+          gst = net * (rate / 100);
+          total = net + gst;
+        } else { // subtract
+          total = rawAmount;
+          if (rate === 0) {
+            net = total;
+            gst = 0;
+          } else {
+            net = total / (1 + rate / 100);
+            gst = total - net;
+          }
+        }
+
+        const cgst = gst / 2;
+        const sgst = gst / 2;
+
+        netSpan.innerText = formatMoney(net);
+        gstSpan.innerText = formatMoney(gst);
+        cgstPercentSpan.innerText = halfRate.toFixed(2);
+        sgstPercentSpan.innerText = halfRate.toFixed(2);
+        cgstValueSpan.innerText = formatMoney(cgst);
+        sgstValueSpan.innerText = formatMoney(sgst);
+        totalSpan.innerText = formatMoney(total);
+      };
+
+      // Event listeners for main buttons
+      document.getElementById('addGstBtn').addEventListener('click', () => {
+        lastMode = 'add';
+        updateDisplay('add');
+      });
+
+      document.getElementById('subtractGstBtn').addEventListener('click', () => {
+        lastMode = 'subtract';
+        updateDisplay('subtract');
+      });
+
+      // Real-time update on input change
+      amountInput.addEventListener('input', () => updateDisplay(lastMode));
+      rateInput.addEventListener('input', () => updateDisplay(lastMode));
+
+      // Blur validation (optional, ensures non-negative)
+      amountInput.addEventListener('blur', function() {
+        let val = parseFloat(this.value);
+        if (isNaN(val) || val < 0) this.value = '';
+        updateDisplay(lastMode);
+      });
+      rateInput.addEventListener('blur', function() {
+        let val = parseFloat(this.value);
+        if (isNaN(val) || val < 0) this.value = '';
+        if (val > 100) this.value = 100;
+        updateDisplay(lastMode);
+      });
+
+      // Initial display (sab zero rahega kyunki koi value nahi hai)
+      updateDisplay('add');
+
+      // ---------- BOTTOM BUTTONS ----------
+      // Reset (0 and 0 daal deta hai, jaise original GST Calculator mein hota hai)
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        amountInput.value = '';
+        rateInput.value = '';
+        lastMode = 'add';
+        updateDisplay('add');
+      });
+
+      // Copy
+      document.getElementById('copyBtn').addEventListener('click', async () => {
+        const total = totalSpan.innerText;
+        try {
+          await navigator.clipboard.writeText(total);
+          alert('✅ Total amount copied: ₹' + total);
+        } catch (err) {
+          alert('❌ Copy failed, try manually.');
+        }
+      });
+
+      // Save
+      document.getElementById('saveBtn').addEventListener('click', () => {
+        const net = netSpan.innerText;
+        const gst = gstSpan.innerText;
+        const cgstP = cgstPercentSpan.innerText;
+        const sgstP = sgstPercentSpan.innerText;
+        const cgstV = cgstValueSpan.innerText;
+        const sgstV = sgstValueSpan.innerText;
+        const total = totalSpan.innerText;
+        const rate = rateInput.value || '0';
+        const initial = amountInput.value || '0';
+
+        const content = `GST CALCULATOR SUMMARY
+Initial Amount : ₹ ${initial}
+GST Rate       : ${rate}%
+Mode           : ${lastMode === 'add' ? 'Add GST' : 'Subtract GST'}
+
+Net Amount     : ₹ ${net}
+GST Amount     : ₹ ${gst}
+  CGST (${cgstP}%) = ₹ ${cgstV}
+  SGST (${sgstP}%) = ₹ ${sgstV}
+
+Total (incl. GST) : ₹ ${total}
+Generated on: ${new Date().toLocaleString()}`;
+
+        const blob = new Blob([content], { type: 'text/plain' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `gst_calculation_${Date.now()}.txt`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+
+      // Share
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const total = totalSpan.innerText;
+        const net = netSpan.innerText;
+        const rate = rateInput.value || '0';
+        const shareData = {
+          title: 'GST Calculation',
+          text: `Total GST involved: ₹${total} (Net: ₹${net} @ ${rate}% GST)`,
+          url: window.location.href,
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(() => {
+            alert('Share cancelled or failed.');
+          });
+        } else {
+          alert('Share not supported on this browser. You can manually copy the total.');
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
+
+</div>
+
+<!-- AGE -->
+
+<div id="age" class="screen">
+
+<!-- YAHAN AGE CALCULATOR CODE -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>age • scroll • with today's date</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #0f1a24;
+            min-height: 100vh;
+            
+            padding: 0px;
+        }
+
+        .calculator {
+            width: 100%;
+            max-width: 440px;
+            background: #18232e;
+            border-radius: 36px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+            padding: 24px 20px;
+            border: 1px solid #2e3b48;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(2px);
+        }
+
+        .top-bar h1 {
+            color: white;
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            padding-left: 6px;
+            background: linear-gradient(135deg, #ffffff 0%, #bfd9f0 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .scroll-container {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: #4d6275 #1d2b36;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            width: 5px;
+        }
+        .scroll-container::-webkit-scrollbar-track {
+            background: #1d2b36;
+            border-radius: 20px;
+        }
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #4d6275;
+            border-radius: 20px;
+        }
+
+        .card {
+            background: rgba(28, 40, 51, 0.75);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 18px 18px 20px;
+            border: 1px solid rgba(90, 120, 150, 0.25);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-title {
+            color: #aec9e0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .triple-input{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+width:100%;
+}
+        .input-unit {
+            width:100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-unit label {
+            color: #98b2c9;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-left: 4px;
+        }
+        .input-unit input {
+            width:100%;
+            background: #0e1a24;
+            border: 1.5px solid #31495e;
+            border-radius: 18px;
+            padding: 12px 6px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+            outline: none;
+            transition: 0.15s;
+        }
+        .input-unit input:focus {
+            border-color: #5f9bc0;
+            background: #14232f;
+        }
+        .input-unit input[type="text"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        .input-unit input::placeholder {
+            color: #4d6275;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 14px;
+            margin: 6px 0 4px;
+        }
+        .btn {
+            flex: 1;
+            background: #263b4b;
+            border: none;
+            border-radius: 40px;
+            padding: 16px 10px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            color: white;
+            box-shadow: 0 6px 0 #0f1a21;
+            transition: all 0.08s linear;
+            cursor: pointer;
+            border: 1px solid #3d5568;
+        }
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #0f1a21;
+        }
+        .btn-clear {
+            background: #2e3f4e;
+            color: #d3e2f0;
+        }
+
+        .result-table {
+            width: 100%;
+            margin-top: 6px;
+            border-collapse: collapse;
+        }
+        .result-table th {
+            color: #7b99b5;
+            font-weight: 500;
+            font-size: 0.8rem;
+            padding-bottom: 8px;
+            text-align: center;
+        }
+        .result-table td {
+            color: white;
+            font-size: 2rem;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.2;
+            background: #0d1c29;
+            border-radius: 24px;
+            padding: 8px 5px;
+            border: 1px solid #2b4357;
+        }
+        .result-table td span {
+            font-size: 1rem;
+            color: #80a9c9;
+            margin-left: 4px;
+            font-weight: 400;
+        }
+
+        .mini-table {
+            width: 100%;
+            margin-top: 6px;
+        }
+        .mini-table th {
+            color: #7b99b5;
+            font-weight: 500;
+            font-size: 0.8rem;
+            padding-bottom: 6px;
+            text-align: center;
+        }
+        .mini-table td {
+            color: white;
+            font-size: 1.9rem;
+            font-weight: 500;
+            text-align: center;
+            background: #0d1c29;
+            border-radius: 20px;
+            padding: 6px;
+        }
+
+        .info-list {
+            background: #0d1c29;
+            border-radius: 26px;
+            padding: 12px 18px;
+            border: 1px solid #2e4a60;
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            padding: 8px 0;
+            border-bottom: 1px dashed #2e4f64;
+            font-size: 1.1rem;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-item span:first-child {
+            color: #99bbd8;
+            font-weight: 400;
+        }
+        .info-item span:last-child {
+            font-weight: 600;
+            color: #fbffff;
+        }
+
+        .birthday-list {
+            list-style: none;
+            background: #0d1c29;
+            border-radius: 26px;
+            padding: 14px 18px;
+            border: 1px solid #2e4a60;
+        }
+        .birthday-list li {
+            display: flex;
+            justify-content: space-between;
+            color: #c9deef;
+            padding: 8px 0;
+            border-bottom: 1px solid #20394b;
+            font-size: 1.1rem;
+        }
+        .birthday-list li:last-child {
+            border-bottom: none;
+        }
+        .birthday-list .date {
+            font-weight: 500;
+            color: white;
+        }
+        .birthday-list .weekday {
+            color: #90b0cc;
+        }
+
+        .error-msg {
+            color: #ffae9e;
+            background: #3b2a2a;
+            border-radius: 30px;
+            padding: 12px 18px;
+            text-align: center;
+            font-weight: 500;
+            border: 1px solid #b55a5a;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="calculator">
+    <div class="top-bar">
+        <h1>Age Calculator</h1>
+    </div>
+
+    <div class="scroll-container" id="scrollArea">
+        <!-- TODAY'S DATE CARD (will be filled with current date via JS) -->
+        <div class="card">
+            <div class="card-title">TODAY'S DATE</div>
+            <div class="triple-input">
+                <div class="input-unit">
+                    <label>DAY</label>
+                    <input type="text" id="todayDay" inputmode="numeric" placeholder="DD" maxlength="2" value="">
+                </div>
+                <div class="input-unit">
+                    <label>MONTH</label>
+                    <input type="text" id="todayMonth" inputmode="numeric" placeholder="MM" maxlength="2" value="">
+                </div>
+                <div class="input-unit">
+                    <label>YEAR</label>
+                    <input type="text" id="todayYear" inputmode="numeric" placeholder="YYYY" maxlength="4" value="">
+                </div>
+            </div>
+        </div>
+
+        <!-- DOB CARD (empty, user fills) -->
+        <div class="card">
+            <div class="card-title">DATE OF BIRTH</div>
+            <div class="triple-input">
+                <div class="input-unit">
+                    <label>DAY</label>
+                    <input type="text" id="dobDay" inputmode="numeric" placeholder="DD" maxlength="2" value="">
+                </div>
+                <div class="input-unit">
+                    <label>MONTH</label>
+                    <input type="text" id="dobMonth" inputmode="numeric" placeholder="MM" maxlength="2" value="">
+                </div>
+                <div class="input-unit">
+                    <label>YEAR</label>
+                    <input type="text" id="dobYear" inputmode="numeric" placeholder="YYYY" maxlength="4" value="">
+                </div>
+            </div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="action-row">
+            <button class="btn" id="calculateBtn">Calculate</button>
+            <button class="btn btn-clear" id="clearBtn">Clear</button>
+        </div>
+
+        <!-- ERROR MESSAGE AREA -->
+        <div id="errorBox" class="error-msg hidden"></div>
+
+        <!-- YOUR AGE SECTION -->
+        <div class="card">
+            <div class="card-title">YOUR AGE IS</div>
+            <table class="result-table">
+                <thead><tr><th>Years</th><th>Months</th><th>Days</th></tr></thead>
+                <tbody><tr>
+                    <td id="ageYears">—</td>
+                    <td id="ageMonths">—</td>
+                    <td id="ageDays">—</td>
+                </tr></tbody>
+            </table>
+        </div>
+
+        <!-- NEXT BIRTHDAY IN -->
+        <div class="card">
+            <div class="card-title">YOUR NEXT BIRTHDAY IN</div>
+            <table class="mini-table">
+                <thead><tr><th>Months</th><th>Days</th></tr></thead>
+                <tbody><tr>
+                    <td id="nextMonths">—</td>
+                    <td id="nextDays">—</td>
+                </tr></tbody>
+            </table>
+        </div>
+
+        <!-- EXTRA INFORMATION -->
+        <div class="card">
+            <div class="card-title">EXTRA INFORMATION</div>
+            <div class="info-list" id="extraInfo">
+                <div class="info-item"><span>Years</span> <span id="extraYears">—</span></div>
+                <div class="info-item"><span>Months</span> <span id="extraMonths">—</span></div>
+                <div class="info-item"><span>Weeks</span> <span id="extraWeeks">—</span></div>
+                <div class="info-item"><span>Days</span> <span id="extraDays">—</span></div>
+                <div class="info-item"><span>Hours</span> <span id="extraHours">—</span></div>
+                <div class="info-item"><span>Minutes</span> <span id="extraMinutes">—</span></div>
+                <div class="info-item"><span>Seconds</span> <span id="extraSeconds">—</span></div>
+            </div>
+        </div>
+
+        <!-- YOUR NEXT BIRTHDAYS -->
+        <div class="card" style="margin-bottom: 6px;">
+            <div class="card-title">YOUR NEXT BIRTHDAYS</div>
+            <ul class="birthday-list" id="birthdayList">
+                <li style="justify-content: center; color: #7b99b5;">—</li>
+            </ul>
+        </div>
+    </div> <!-- scroll end -->
+</div> <!-- calculator end -->
+
+<script>
+    (function() {
+        // DOM elements
+        const todayDay = document.getElementById('todayDay');
+        const todayMonth = document.getElementById('todayMonth');
+        const todayYear = document.getElementById('todayYear');
+        const dobDay = document.getElementById('dobDay');
+        const dobMonth = document.getElementById('dobMonth');
+        const dobYear = document.getElementById('dobYear');
+        const errorBox = document.getElementById('errorBox');
+
+        // result fields
+        const ageYearsSpan = document.getElementById('ageYears');
+        const ageMonthsSpan = document.getElementById('ageMonths');
+        const ageDaysSpan = document.getElementById('ageDays');
+        const nextMonthsSpan = document.getElementById('nextMonths');
+        const nextDaysSpan = document.getElementById('nextDays');
+        const extraYears = document.getElementById('extraYears');
+        const extraMonths = document.getElementById('extraMonths');
+        const extraWeeks = document.getElementById('extraWeeks');
+        const extraDays = document.getElementById('extraDays');
+        const extraHours = document.getElementById('extraHours');
+        const extraMinutes = document.getElementById('extraMinutes');
+        const extraSeconds = document.getElementById('extraSeconds');
+        const birthdayList = document.getElementById('birthdayList');
+
+        // ----- helper: pad single digit with leading zero (for display) -----
+        function formatTwoDigits(inputEl) {
+            let val = inputEl.value.trim();
+            if (val === '') return;
+
+            let num = parseInt(val, 10);
+            if (isNaN(num)) {
+                inputEl.value = '';
+                return;
+            }
+            // clamp ranges
+            if (inputEl === todayDay || inputEl === dobDay) {
+                if (num < 1) num = 1;
+                if (num > 31) num = 31;
+            } else if (inputEl === todayMonth || inputEl === dobMonth) {
+                if (num < 1) num = 1;
+                if (num > 12) num = 12;
+            } else if (inputEl === todayYear || inputEl === dobYear) {
+                if (num < 1900) num = 1900;
+                if (num > 2200) num = 2200;
+            }
+            // leading zero for day/month if 1-9
+            if ((inputEl === todayDay || inputEl === dobDay || inputEl === todayMonth || inputEl === dobMonth) && num < 10) {
+                inputEl.value = '0' + num;
+            } else {
+                inputEl.value = num.toString();
+            }
+        }
+
+        // ----- allow only digits while typing -----
+        function addFormattingListeners() {
+            const inputs = [todayDay, todayMonth, todayYear, dobDay, dobMonth, dobYear];
+            inputs.forEach(inp => {
+                inp.addEventListener('blur', function() {
+                    formatTwoDigits(this);
+                });
+                inp.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+            });
+        }
+
+        // ----- helper: get integer from input -----
+        function getIntFromInput(el) {
+            const val = el.value.trim();
+            if (val === '') return NaN;
+            return parseInt(val, 10);
+        }
+
+        // ----- create Date object from inputs -----
+        function getDateFromInputs(dayEl, monthEl, yearEl) {
+            const d = getIntFromInput(dayEl);
+            const m = getIntFromInput(monthEl);
+            const y = getIntFromInput(yearEl);
+            if (isNaN(d) || isNaN(m) || isNaN(y)) return null;
+            if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1800 || y > 2200) return null;
+
+            const date = new Date(y, m - 1, d);
+            if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
+            return date;
+        }
+
+        // ----- age calculation (years, months, days) -----
+        function calculateAge(birthDate, todayDate) {
+            if (birthDate > todayDate) return null;
+
+            let by = birthDate.getFullYear();
+            let bm = birthDate.getMonth();
+            let bd = birthDate.getDate();
+            let ty = todayDate.getFullYear();
+            let tm = todayDate.getMonth();
+            let td = todayDate.getDate();
+
+            let years = ty - by;
+            let months = tm - bm;
+            let days = td - bd;
+
+            if (days < 0) {
+                months--;
+                let prevMonthDate = new Date(ty, tm, 0);
+                days = prevMonthDate.getDate() - bd + td;
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            return { years, months, days };
+        }
+
+        function totalDays(birthDate, todayDate) {
+            const diffMs = todayDate - birthDate;
+            return Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        }
+
+        function monthName(monthIndex) {
+            const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return names[monthIndex];
+        }
+
+        function weekdayName(date) {
+            const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            return weekdays[date.getDay()];
+        }
+
+        // ----- clear all result fields -----
+        function clearResults() {
+            ageYearsSpan.textContent = '—';
+            ageMonthsSpan.textContent = '—';
+            ageDaysSpan.textContent = '—';
+            nextMonthsSpan.textContent = '—';
+            nextDaysSpan.textContent = '—';
+            extraYears.textContent = '—';
+            extraMonths.textContent = '—';
+            extraWeeks.textContent = '—';
+            extraDays.textContent = '—';
+            extraHours.textContent = '—';
+            extraMinutes.textContent = '—';
+            extraSeconds.textContent = '—';
+            birthdayList.innerHTML = '<li style="justify-content: center; color: #7b99b5;">—</li>';
+        }
+
+        // ----- set today's date fields to current date (with leading zeros) -----
+        function setCurrentToday() {
+            const now = new Date();
+            const day = now.getDate();
+            const month = now.getMonth() + 1;  // months are 0-based
+            const year = now.getFullYear();
+
+            todayDay.value = day < 10 ? '0' + day : day.toString();
+            todayMonth.value = month < 10 ? '0' + month : month.toString();
+            todayYear.value = year.toString();
+        }
+
+        // ----- main update function -----
+        function updateCalculator() {
+            errorBox.classList.add('hidden');
+
+            const todayDate = getDateFromInputs(todayDay, todayMonth, todayYear);
+            const birthDate = getDateFromInputs(dobDay, dobMonth, dobYear);
+
+            if (!todayDate || !birthDate) {
+                errorBox.textContent = '❌ Please fill all fields with valid day/month/year.';
+                errorBox.classList.remove('hidden');
+                clearResults();
+                return;
+            }
+
+            if (birthDate > todayDate) {
+                errorBox.textContent = '❌ Birth date must be before today.';
+                errorBox.classList.remove('hidden');
+                clearResults();
+                return;
+            }
+
+            const age = calculateAge(birthDate, todayDate);
+            if (!age) return;
+
+            ageYearsSpan.textContent = age.years;
+            ageMonthsSpan.textContent = age.months;
+            ageDaysSpan.textContent = age.days;
+
+            // next birthday
+            const currentYear = todayDate.getFullYear();
+            const birthMonth = birthDate.getMonth();
+            const birthDay = birthDate.getDate();
+
+            let nextBirthday = new Date(currentYear, birthMonth, birthDay);
+            if (nextBirthday <= todayDate) {
+                nextBirthday = new Date(currentYear + 1, birthMonth, birthDay);
+            }
+
+            const nextYear = nextBirthday.getFullYear();
+            const nextMonth = nextBirthday.getMonth();
+            const nextDay = nextBirthday.getDate();
+
+            let monthsUntil = (nextYear - todayDate.getFullYear()) * 12 + (nextMonth - todayDate.getMonth());
+            let daysUntil = nextDay - todayDate.getDate();
+
+            if (daysUntil < 0) {
+                monthsUntil--;
+                const tempDate = new Date(nextYear, nextMonth, 0);
+                daysUntil = tempDate.getDate() - todayDate.getDate() + nextDay;
+            }
+            if (monthsUntil < 0) monthsUntil = 0;
+
+            nextMonthsSpan.textContent = monthsUntil;
+            nextDaysSpan.textContent = daysUntil;
+
+            // extra info
+            const totalDaysValue = totalDays(birthDate, todayDate);
+            const totalMonthsAll = age.years * 12 + age.months;
+            const weeks = Math.floor(totalDaysValue / 7);
+            const hours = totalDaysValue * 24;
+            const minutes = hours * 60;
+            const seconds = minutes * 60;
+
+            extraYears.textContent = age.years;
+            extraMonths.textContent = totalMonthsAll;
+            extraWeeks.textContent = weeks;
+            extraDays.textContent = totalDaysValue;
+            extraHours.textContent = hours.toLocaleString();
+            extraMinutes.textContent = minutes.toLocaleString();
+            extraSeconds.textContent = seconds.toLocaleString();
+
+            // next 10 birthdays
+            const listItems = [];
+            let currentBirthday = nextBirthday;
+            for (let i = 0; i < 10; i++) {
+                const bYear = currentBirthday.getFullYear();
+                const bMonth = currentBirthday.getMonth();
+                const bDay = currentBirthday.getDate();
+                const dateStr = `${bDay} ${monthName(bMonth)} ${bYear}`;
+                const weekday = weekdayName(currentBirthday);
+                listItems.push(`<li><span class="date">${dateStr}</span> <span class="weekday">${weekday}</span></li>`);
+                currentBirthday = new Date(bYear + 1, birthMonth, birthDay);
+            }
+            birthdayList.innerHTML = listItems.join('');
+        }
+
+        // ----- reset: today stays current, DOB empty, results cleared -----
+        function resetToDefault() {
+            setCurrentToday();          // today's date = today
+            dobDay.value = '';
+            dobMonth.value = '';
+            dobYear.value = '';
+            clearResults();
+            errorBox.classList.add('hidden');
+        }
+
+        // ----- attach events -----
+        document.getElementById('calculateBtn').addEventListener('click', updateCalculator);
+        document.getElementById('clearBtn').addEventListener('click', resetToDefault);
+        document.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        updateCalculator();
+    }
+});
+
+        addFormattingListeners();
+        function autoMove(current,next,max){
+current.addEventListener("input",function(){
+if(this.value.length>=max){
+next.focus();
+}
+});
+}
+
+autoMove(dobDay,dobMonth,2);
+autoMove(dobMonth,dobYear,2);
+autoMove(todayDay,todayMonth,2);
+autoMove(todayMonth,todayYear,2);
+
+        // initialise on page load
+        window.addEventListener('load', () => {
+            setCurrentToday();    // show today's date
+            // DOB fields already empty by HTML, but ensure they are empty
+            dobDay.value = '';
+            dobMonth.value = '';
+            dobYear.value = '';
+            clearResults();       // results empty
+        });
+    })();
+</script>
+</body>
+</html>
+
+</div>
+
+<!-- UNIT -->
+
+<div id="unit" class="screen">
+
+<!-- YAHAN UNIT CONVERTER CODE -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter · Citizen Calculator style</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family:Arial;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #fff;
+            min-height: 100vh;
+            
+            padding: 0px;
+        }
+        .converter-card {
+            background: #18232e;
+            border-radius: 28px;
+            padding: 24px;
+            width: 100%;
+            
+            max-width:400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            color: #e0e0e0;
+            border: 1px solid #333;
+        }
+        .title {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+        .category-selector {
+            background: #2a2a2a;
+            border-radius: 40px;
+            padding: 6px;
+            margin-bottom: 30px;
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: #555 #2a2a2a;
+        }
+        .category-selector::-webkit-scrollbar {
+            height: 4px;
+        }
+        .category-selector::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+        .category-btn {
+            background: transparent;
+            border: none;
+            color: #aaa;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .category-btn.active {
+            background: #3b3b3b;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+        .conversion-panel {
+            background: #252525;
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            margin-bottom: 6px;
+            margin-left: 6px;
+        }
+        .dropdown-row {
+            display: flex;
+            align-items: center;
+            background: #333;
+            border-radius: 40px;
+            padding: 4px 4px 4px 18px;
+        }
+        .dropdown-row select {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            flex: 1;
+            outline: none;
+            cursor: pointer;
+            padding: 12px 0;
+        }
+        .dropdown-row select option {
+            background: #333;
+            color: white;
+        }
+        .value-input {
+            width: 100%;
+            background: #333;
+            border: none;
+            border-radius: 40px;
+            padding: 16px 20px;
+            font-size: 1.4rem;
+            color: white;
+            font-weight: 400;
+            outline: none;
+            margin-top: 8px;
+        }
+        .swap-button {
+            display: flex;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        .swap-btn {
+            background: #3b3b3b;
+            border: none;
+            color: #ccc;
+            font-size: 1.4rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .swap-btn:hover {
+            background: #4a4a4a;
+            color: white;
+        }
+        .calculate-btn {
+            background: #4a6fa5;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 16px;
+            border-radius: 40px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+            border: 1px solid #5f7fb0;
+        }
+        .calculate-btn:hover {
+            background: #5f7fb0;
+        }
+        .result-box {
+            background: #2d2d2d;
+            border-radius: 30px;
+            padding: 24px;
+            
+            text-align: center;
+            border: 1px solid #444;
+        }
+        .result-value {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #b0d0ff;
+            line-height: 1.2;
+        }
+        .result-equation {
+            color: #aaa;
+            font-size: 1rem;
+            margin-top: 8px;
+            word-break: break-word;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 16px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="converter-card">
+        <div class="title">Unit Converter</div>
+
+        <!-- Category selector (horizontal scroll) -->
+        <div class="category-selector" id="categorySelector">
+            <!-- filled by JS -->
+        </div>
+
+        <!-- Main conversion panel -->
+        <div class="conversion-panel">
+            <div class="input-group">
+                <div class="label">From</div>
+                <div class="dropdown-row">
+                    <select id="fromUnit"></select>
+                </div>
+            </div>
+
+            <input type="number" id="inputValue" class="value-input" value="1" step="any" placeholder="Value">
+
+            <div class="swap-button">
+                <button class="swap-btn" id="swapBtn" title="Swap units">⇅</button>
+            </div>
+
+            <div class="input-group">
+                <div class="label">To</div>
+                <div class="dropdown-row">
+                    <select id="toUnit"></select>
+                </div>
+            </div>
+
+            <button class="calculate-btn" id="calculateBtn">Calculate</button>
+        </div>
+
+        <!-- Result display -->
+        <div class="result-box">
+            <div class="result-value" id="resultValue">—</div>
+            <div class="result-equation" id="resultEquation"></div>
+        </div>
+        <div class="footer-note">Profesional calculator style</div>
+    </div>
+
+    <script>
+        (function() {
+            // ========== UNIT DEFINITIONS ==========
+            // Each category: base unit (reference) and conversion factors to base.
+            // For temperature we use functions.
+            const categories = [
+                { id: 'area', name: 'Area' },
+                { id: 'length', name: 'Length' },
+                { id: 'temperature', name: 'Temperature' },
+                { id: 'volume', name: 'Volume' },
+                { id: 'mass', name: 'Mass' },
+                { id: 'speed', name: 'Speed' },
+                { id: 'fuel', name: 'Fuel consumption' },
+                { id: 'storage', name: 'Digital Storage' },
+                { id: 'time', name: 'Time' }
+            ];
+
+            // Units database
+            const units = {
+                area: {
+                    base: 'sq m',
+                    factors: {
+                        'sq km': 1e6,
+                        'hectare': 10000,
+                        'sq m': 1,
+                        'sq mile': 2.58999e6,
+                        'acre': 4046.86,
+                        'sq yd': 0.836127,
+                        'sq ft': 0.092903,
+                        'sq in': 0.00064516
+                    }
+                },
+                length: {
+                    base: 'm',
+                    factors: {
+                        'km': 1000,
+                        'm': 1,
+                        'cm': 0.01,
+                        'mm': 0.001,
+                        'mile': 1609.34,
+                        'yard': 0.9144,
+                        'foot': 0.3048,
+                        'inch': 0.0254
+                    }
+                },
+                temperature: {
+                    // special functions
+                    base: 'C',
+                    convert: {
+                        'C': { toBase: (c) => c, fromBase: (c) => c },
+                        'F': { toBase: (f) => (f - 32) * 5/9, fromBase: (c) => c * 9/5 + 32 },
+                        'K': { toBase: (k) => k - 273.15, fromBase: (c) => c + 273.15 }
+                    }
+                },
+                volume: {
+                    base: 'liter',
+                    factors: {
+                        'liter': 1,
+                        'ml': 0.001,
+                        'cubic m': 1000,
+                        'gallon (US)': 3.78541,
+                        'quart': 0.946353,
+                        'pint': 0.473176,
+                        'cup': 0.236588,
+                        'tbsp': 0.0147868,
+                        'tsp': 0.00492892
+                    }
+                },
+                mass: {
+                    base: 'kg',
+                    factors: {
+                        'kg': 1,
+                        'g': 0.001,
+                        'mg': 1e-6,
+                        'tonne': 1000,
+                        'pound': 0.453592,
+                        'ounce': 0.0283495,
+                        'stone': 6.35029
+                    }
+                },
+                speed: {
+                    base: 'm/s',
+                    factors: {
+                        'm/s': 1,
+                        'km/h': 0.277778,
+                        'mph': 0.44704,
+                        'knot': 0.514444,
+                        'ft/s': 0.3048
+                    }
+                },
+                fuel: {
+                    // Fuel consumption: we have two families: distance/volume and volume/distance.
+                    // We'll store everything relative to km/l (kilometers per liter) as a neutral base.
+                    // Then convert to/from that.
+                    base: 'km/l',
+                    // For each unit we define a conversion function to/from km/l
+                    convert: {
+                        'km/l': { toBase: (x) => x, fromBase: (x) => x },
+                        'l/100km': { 
+                            toBase: (x) => x === 0 ? Infinity : 100 / x, 
+                            fromBase: (x) => x === 0 ? Infinity : 100 / x 
+                        },
+                        'mpg (US)': { toBase: (x) => x * 0.425144, fromBase: (x) => x / 0.425144 },
+                        'mpg (UK)': { toBase: (x) => x * 0.354006, fromBase: (x) => x / 0.354006 },
+                        'km per liter': { toBase: (x) => x, fromBase: (x) => x }, // same as km/l
+                        'miles per gallon US': { toBase: (x) => x * 0.425144, fromBase: (x) => x / 0.425144 } // alias
+                    }
+                },
+                storage: {
+                    base: 'byte',
+                    factors: {
+                        'byte': 1,
+                        'KB': 1000,
+                        'MB': 1e6,
+                        'GB': 1e9,
+                        'TB': 1e12,
+                        'PB': 1e15,
+                        'KiB': 1024,
+                        'MiB': 1048576,
+                        'GiB': 1073741824,
+                        'TiB': 1099511627776
+                    }
+                },
+                time: {
+                    base: 'second',
+                    factors: {
+                        'second': 1,
+                        'minute': 60,
+                        'hour': 3600,
+                        'day': 86400,
+                        'week': 604800,
+                        'month (30d)': 2592000,
+                        'year (365d)': 31536000
+                    }
+                }
+            };
+
+            // Helper to get unit list for a category
+            function getUnitList(categoryId) {
+                const cat = units[categoryId];
+                if (!cat) return [];
+                if (cat.factors) {
+                    return Object.keys(cat.factors);
+                } else if (cat.convert) {
+                    return Object.keys(cat.convert);
+                }
+                return [];
+            }
+
+            // Convert value
+            function convert(category, fromUnit, toUnit, value) {
+                if (value === '' || isNaN(value)) return NaN;
+                const num = parseFloat(value);
+                const cat = units[category];
+
+                // Temperature special
+                if (category === 'temperature') {
+                    const toBase = cat.convert[fromUnit].toBase;
+                    const fromBase = cat.convert[toUnit].fromBase;
+                    const baseVal = toBase(num);
+                    return fromBase(baseVal);
+                }
+                // Fuel special
+                if (category === 'fuel') {
+                    const toBase = cat.convert[fromUnit].toBase;
+                    const fromBase = cat.convert[toUnit].fromBase;
+                    const baseVal = toBase(num);
+                    return fromBase(baseVal);
+                }
+                // All others: linear factor
+                const factors = cat.factors;
+                const baseValue = num * factors[fromUnit];
+                return baseValue / factors[toUnit];
+            }
+
+            // ========== UI elements ==========
+            const categorySelector = document.getElementById('categorySelector');
+            const fromSelect = document.getElementById('fromUnit');
+            const toSelect = document.getElementById('toUnit');
+            const inputVal = document.getElementById('inputValue');
+            const swapBtn = document.getElementById('swapBtn');
+            const calcBtn = document.getElementById('calculateBtn');
+            const resultVal = document.getElementById('resultValue');
+            const resultEq = document.getElementById('resultEquation');
+
+            let currentCategory = 'area'; // default
+
+            // Populate category buttons
+            function renderCategories() {
+                categorySelector.innerHTML = '';
+                categories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = `category-btn ${cat.id === currentCategory ? 'active' : ''}`;
+                    btn.textContent = cat.name;
+                    btn.dataset.id = cat.id;
+                    btn.addEventListener('click', () => {
+                        // update active
+                        document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        currentCategory = cat.id;
+                        populateUnitDropdowns();
+                        performConversion(); // auto-convert after category change
+                    });
+                    categorySelector.appendChild(btn);
+                });
+            }
+
+            // Fill from/to dropdowns based on current category
+            function populateUnitDropdowns() {
+                const unitList = getUnitList(currentCategory);
+                // preserve previous selection if possible
+                const oldFrom = fromSelect.value;
+                const oldTo = toSelect.value;
+
+                fromSelect.innerHTML = '';
+                toSelect.innerHTML = '';
+                unitList.forEach(unit => {
+                    const opt1 = document.createElement('option');
+                    opt1.value = unit;
+                    opt1.textContent = unit;
+                    fromSelect.appendChild(opt1);
+
+                    const opt2 = document.createElement('option');
+                    opt2.value = unit;
+                    opt2.textContent = unit;
+                    toSelect.appendChild(opt2);
+                });
+
+                // Set default sensible pairs
+                if (currentCategory === 'area') {
+                    fromSelect.value = 'sq km';
+                    toSelect.value = 'hectare';
+                } else if (currentCategory === 'temperature') {
+                    fromSelect.value = 'C';
+                    toSelect.value = 'F';
+                } else if (currentCategory === 'fuel') {
+                    fromSelect.value = 'km/l';
+                    toSelect.value = 'l/100km';
+                } else {
+                    // try to restore old if still present, else set first two
+                    if (unitList.includes(oldFrom) && oldFrom) fromSelect.value = oldFrom;
+                    else fromSelect.value = unitList[0] || '';
+                    if (unitList.includes(oldTo) && oldTo) toSelect.value = oldTo;
+                    else toSelect.value = unitList[Math.min(1, unitList.length-1)] || '';
+                }
+
+                // If same unit, adjust to second
+                if (fromSelect.value === toSelect.value && unitList.length > 1) {
+                    toSelect.value = unitList[1];
+                }
+            }
+
+            // Perform conversion and update result
+            function performConversion() {
+                const from = fromSelect.value;
+                const to = toSelect.value;
+                const val = inputVal.value;
+                if (!from || !to) {
+                    resultVal.textContent = '—';
+                    resultEq.textContent = '';
+                    return;
+                }
+                const result = convert(currentCategory, from, to, val);
+                if (isNaN(result) || !isFinite(result)) {
+                    resultVal.textContent = '∞';
+                    resultEq.textContent = `(invalid conversion)`;
+                } else {
+                    // Format nicely
+                    const formatted = result.toPrecision(6).replace(/\.?0+$/, '');
+                    resultVal.textContent = formatted;
+                    resultEq.textContent = `${val} ${from} = ${formatted} ${to}`;
+                }
+            }
+
+            // Swap from and to
+            function swapUnits() {
+                const from = fromSelect.value;
+                const to = toSelect.value;
+                if (from && to) {
+                    fromSelect.value = to;
+                    toSelect.value = from;
+                    performConversion();
+                }
+            }
+
+            // Event listeners
+            calcBtn.addEventListener('click', performConversion);
+            swapBtn.addEventListener('click', swapUnits);
+            inputVal.addEventListener('input', performConversion);
+            fromSelect.addEventListener('change', performConversion);
+            toSelect.addEventListener('change', performConversion);
+
+            // Initialize
+            renderCategories();
+            populateUnitDropdowns();
+            performConversion();
+        })();
+    </script>
+</body>
+</html>
+
+</div>
+
+<script>
+
+function showScreen(id){
+
+document.querySelectorAll(".screen").forEach(s=>{
+s.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
